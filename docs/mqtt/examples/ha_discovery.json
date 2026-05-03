@@ -1,0 +1,118 @@
+{
+  "publish": [
+    {
+      "topic": "homeassistant/sensor/heaq-bedroom-01_co2/config",
+      "payload": {
+        "name": "Bedroom CO₂",
+        "unique_id": "heaq-bedroom-01_co2",
+        "state_topic": "homeeaze/heaq-bedroom-01/sensor/co2",
+        "device_class": "carbon_dioxide",
+        "unit_of_measurement": "ppm",
+        "state_class": "measurement",
+        "suggested_display_precision": 0,
+        "device": {
+          "identifiers": ["heaq-bedroom-01"],
+          "name": "HomeEaze Bedroom Sensor",
+          "manufacturer": "HomeEaze",
+          "model": "Air Quality Room Sensor Prototype",
+          "sw_version": "0.9.0-proto"
+        }
+      }
+    },
+    {
+      "topic": "homeassistant/sensor/heaq-bedroom-01_pm25/config",
+      "payload": {
+        "name": "Bedroom PM2.5",
+        "unique_id": "heaq-bedroom-01_pm25",
+        "state_topic": "homeeaze/heaq-bedroom-01/sensor/pm25",
+        "device_class": "pm25",
+        "unit_of_measurement": "μg/m³",
+        "state_class": "measurement",
+        "suggested_display_precision": 1,
+        "device": {
+          "identifiers": ["heaq-bedroom-01"],
+          "name": "HomeEaze Bedroom Sensor",
+          "manufacturer": "HomeEaze",
+          "model": "Air Quality Room Sensor Prototype",
+          "sw_version": "0.9.0-proto"
+        }
+      }
+    },
+    {
+      "topic": "homeassistant/sensor/heaq-bedroom-01_voc/config",
+      "payload": {
+        "name": "Bedroom VOC Index",
+        "unique_id": "heaq-bedroom-01_voc",
+        "state_topic": "homeeaze/heaq-bedroom-01/sensor/voc",
+        "icon": "mdi:chemical-weapon",
+        "unit_of_measurement": "index",
+        "state_class": "measurement",
+        "suggested_display_precision": 0,
+        "device": {
+          "identifiers": ["heaq-bedroom-01"],
+          "name": "HomeEaze Bedroom Sensor",
+          "manufacturer": "HomeEaze",
+          "model": "Air Quality Room Sensor Prototype",
+          "sw_version": "0.9.0-proto"
+        }
+      }
+    },
+    {
+      "topic": "homeassistant/sensor/heaq-bedroom-01_temperature/config",
+      "payload": {
+        "name": "Bedroom Temperature",
+        "unique_id": "heaq-bedroom-01_temperature",
+        "state_topic": "homeeaze/heaq-bedroom-01/sensor/temperature",
+        "device_class": "temperature",
+        "unit_of_measurement": "°C",
+        "state_class": "measurement",
+        "suggested_display_precision": 1,
+        "device": {
+          "identifiers": ["heaq-bedroom-01"],
+          "name": "HomeEaze Bedroom Sensor",
+          "manufacturer": "HomeEaze",
+          "model": "Air Quality Room Sensor Prototype",
+          "sw_version": "0.9.0-proto"
+        }
+      }
+    },
+    {
+      "topic": "homeassistant/sensor/heaq-bedroom-01_humidity/config",
+      "payload": {
+        "name": "Bedroom Humidity",
+        "unique_id": "heaq-bedroom-01_humidity",
+        "state_topic": "homeeaze/heaq-bedroom-01/sensor/humidity",
+        "device_class": "humidity",
+        "unit_of_measurement": "%",
+        "state_class": "measurement",
+        "suggested_display_precision": 1,
+        "device": {
+          "identifiers": ["heaq-bedroom-01"],
+          "name": "HomeEaze Bedroom Sensor",
+          "manufacturer": "HomeEaze",
+          "model": "Air Quality Room Sensor Prototype",
+          "sw_version": "0.9.0-proto"
+        }
+      }
+    },
+    {
+      "topic": "homeassistant/sensor/heaq-bedroom-01_aqi/config",
+      "payload": {
+        "name": "Bedroom IAQS",
+        "unique_id": "heaq-bedroom-01_aqi",
+        "state_topic": "homeeaze/heaq-bedroom-01/sensor/aqi",
+        "icon": "mdi:air-filter",
+        "unit_of_measurement": "IAQS",
+        "state_class": "measurement",
+        "suggested_display_precision": 0,
+        "device": {
+          "identifiers": ["heaq-bedroom-01"],
+          "name": "HomeEaze Bedroom Sensor",
+          "manufacturer": "HomeEaze",
+          "model": "Air Quality Room Sensor Prototype",
+          "sw_version": "0.9.0-proto"
+        }
+      }
+    }
+  ]
+}

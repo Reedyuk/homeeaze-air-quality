@@ -1,0 +1,48 @@
+- id: homeeaze_bedroom_co2_warning
+  alias: HomeEaze Bedroom CO₂ Ventilation Prompt
+  description: Notify when bedroom CO₂ rises above 1000 ppm.
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.homeeaze_bedroom_co2
+      above: 1000
+  action:
+    - service: notify.notify
+      data:
+        title: HomeEaze air alert
+        message: Open bedroom window. Bedroom CO₂ is above 1000 ppm.
+  mode: single
+
+- id: homeeaze_bedroom_co2_urgent
+  alias: HomeEaze Bedroom CO₂ Urgent Alert
+  description: Escalate when bedroom CO₂ rises above 1500 ppm.
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.homeeaze_bedroom_co2
+      above: 1500
+  action:
+    - service: notify.notify
+      data:
+        title: HomeEaze urgent CO₂ alert
+        message: Bedroom CO₂ is above 1500 ppm. Ventilate now.
+    - service: light.turn_on
+      target:
+        entity_id: light.bedroom_light
+      data:
+        flash: long
+        brightness_pct: 100
+        color_name: red
+  mode: single
+
+- id: homeeaze_bedroom_co2_recovered
+  alias: HomeEaze Bedroom CO₂ Recovery Message
+  description: Notify when bedroom air quality recovers below 800 ppm.
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.homeeaze_bedroom_co2
+      below: 800
+  action:
+    - service: notify.notify
+      data:
+        title: HomeEaze air update
+        message: Air quality restored. Bedroom CO₂ is back below 800 ppm.
+  mode: single
