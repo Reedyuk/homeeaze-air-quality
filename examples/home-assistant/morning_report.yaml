@@ -1,0 +1,35 @@
+- id: homeeaze_morning_iaqs_report
+  alias: HomeEaze Morning Home Score Report
+  description: Send a daily IAQS summary at 07:30 with the highest-scoring room.
+  trigger:
+    - platform: time
+      at: "07:30:00"
+  action:
+    - variables:
+        rooms:
+          - name: Bedroom
+            entity: sensor.homeeaze_bedroom_iaqs
+          - name: Kitchen
+            entity: sensor.homeeaze_kitchen_iaqs
+          - name: Bathroom
+            entity: sensor.homeeaze_bathroom_iaqs
+          - name: Living room
+            entity: sensor.homeeaze_living_room_iaqs
+    - service: notify.notify
+      data:
+        title: HomeEaze morning IAQS report
+        message: >-
+          {% set ns = namespace(worst_name='', worst_score=-1) %}
+          {% for room in rooms %}
+            {% set score = states(room.entity) | int(0) %}
+            {% if score > ns.worst_score %}
+              {% set ns.worst_score = score %}
+              {% set ns.worst_name = room.name %}
+            {% endif %}
+          {% endfor %}
+          Bedroom IAQS {{ states('sensor.homeeaze_bedroom_iaqs') }},
+          Kitchen IAQS {{ states('sensor.homeeaze_kitchen_iaqs') }},
+          Bathroom IAQS {{ states('sensor.homeeaze_bathroom_iaqs') }},
+          Living room IAQS {{ states('sensor.homeeaze_living_room_iaqs') }}.
+          Worst offender: {{ ns.worst_name }} (IAQS {{ ns.worst_score }}).
+  mode: single

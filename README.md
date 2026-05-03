@@ -56,11 +56,9 @@ Full sensor notes, technology rationale and placement guidance live in [`docs/se
 
 ## Documentation index
 
+### Reference docs
 - [REST API](docs/api/README.md)
-- [Python API example client](docs/api/examples/python_client.py)
-- [cURL API examples](docs/api/examples/curl_examples.sh)
 - [MQTT integration](docs/mqtt/README.md)
-- [Home Assistant MQTT discovery example](docs/mqtt/examples/ha_discovery.json)
 - [Sensor transparency and accuracy](docs/sensors/README.md)
 - [Calibration approach](docs/calibration/README.md)
 - [Data export formats](docs/export/README.md)
@@ -68,7 +66,15 @@ Full sensor notes, technology rationale and placement guidance live in [`docs/se
 - [Firmware notes](docs/firmware/README.md)
 - [Thread/Matter roadmap](docs/roadmap/README.md)
 - [UK and EU homes context](docs/uk-homes/README.md)
-- [Product articles](articles/)
+
+### Examples
+- [Home Assistant automation YAML](examples/home-assistant/)
+- [REST API examples (cURL + Python)](examples/api/)
+- [MQTT payload examples](examples/mqtt/)
+
+### Hardware
+- [Sensor selection rationale](hardware/sensor-selection.md)
+- [Calibration notes](hardware/calibration.md)
 
 ## Integration overview
 

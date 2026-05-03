@@ -1,0 +1,18 @@
+- id: homeeaze_living_room_thermostat_co2_interlock
+  alias: HomeEaze Living Room Smart Thermostat CO₂ Interlock
+  description: Notify when living room CO₂ exceeds 900 ppm while heating is active.
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.homeeaze_living_room_co2
+      above: 900
+  condition:
+    - condition: template
+      value_template: >-
+        {{ state_attr('climate.living_room_thermostat', 'hvac_action') == 'heating'
+           or states('climate.living_room_thermostat') == 'heat' }}
+  action:
+    - service: notify.notify
+      data:
+        title: HomeEaze fresh-air reminder
+        message: Living room CO₂ is above 900 ppm while heating is active. Increase fresh air intake or open the trickle vent.
+  mode: single

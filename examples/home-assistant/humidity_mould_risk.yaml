@@ -1,0 +1,79 @@
+input_boolean:
+  homeeaze_overnight_high_humidity:
+    name: HomeEaze overnight high humidity
+    icon: mdi:water-percent-alert
+
+automation:
+  - id: homeeaze_bathroom_mould_risk
+    alias: HomeEaze Bathroom Mould Risk Warning
+    description: Notify when bathroom humidity stays above 75% for 30 minutes.
+    trigger:
+      - platform: numeric_state
+        entity_id: sensor.homeeaze_bathroom_humidity
+        above: 75
+        for: "00:30:00"
+    action:
+      - service: notify.notify
+        data:
+          title: HomeEaze humidity warning
+          message: "Mould risk: run extractor fan. Bathroom humidity has stayed above 75% for 30 minutes."
+    mode: single
+
+  - id: homeeaze_track_overnight_humidity
+    alias: HomeEaze Track Overnight High Humidity
+    description: Set a flag if any room exceeds 70% humidity overnight.
+    trigger:
+      - platform: numeric_state
+        entity_id:
+          - sensor.homeeaze_bedroom_humidity
+          - sensor.homeeaze_kitchen_humidity
+          - sensor.homeeaze_bathroom_humidity
+          - sensor.homeeaze_living_room_humidity
+        above: 70
+        for: "00:10:00"
+    condition:
+      - condition: time
+        after: "00:00:00"
+        before: "07:30:00"
+    action:
+      - service: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.homeeaze_overnight_high_humidity
+    mode: single
+
+  - id: homeeaze_morning_humidity_summary
+    alias: HomeEaze Morning Humidity Summary
+    description: Send a morning notification if any room was above 70% humidity overnight.
+    trigger:
+      - platform: time
+        at: "07:30:00"
+    condition:
+      - condition: state
+        entity_id: input_boolean.homeeaze_overnight_high_humidity
+        state: "on"
+    action:
+      - service: notify.notify
+        data:
+          title: HomeEaze overnight humidity report
+          message: >-
+            One or more rooms exceeded 70% humidity overnight.
+            Current readings — Bedroom: {{ states('sensor.homeeaze_bedroom_humidity') }}%RH,
+            Kitchen: {{ states('sensor.homeeaze_kitchen_humidity') }}%RH,
+            Bathroom: {{ states('sensor.homeeaze_bathroom_humidity') }}%RH,
+            Living room: {{ states('sensor.homeeaze_living_room_humidity') }}%RH.
+      - service: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.homeeaze_overnight_high_humidity
+    mode: single
+
+  - id: homeeaze_reset_overnight_humidity_flag
+    alias: HomeEaze Reset Overnight Humidity Flag
+    description: Clear the overnight humidity flag before the next night cycle.
+    trigger:
+      - platform: time
+        at: "23:59:00"
+    action:
+      - service: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.homeeaze_overnight_high_humidity
+    mode: single

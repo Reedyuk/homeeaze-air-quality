@@ -1,0 +1,53 @@
+- id: homeeaze_kitchen_pm25_warning
+  alias: HomeEaze Kitchen PM2.5 Cooking Warning
+  description: Notify when kitchen PM2.5 rises above 35 μg/m³.
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.homeeaze_kitchen_pm25
+      above: 35
+  action:
+    - service: notify.notify
+      data:
+        title: HomeEaze kitchen alert
+        message: High PM2.5 in kitchen, turn on cooker hood.
+  mode: single
+
+- id: homeeaze_kitchen_pm25_urgent
+  alias: HomeEaze Kitchen PM2.5 Urgent Action
+  description: Escalate when kitchen PM2.5 rises above 100 μg/m³.
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.homeeaze_kitchen_pm25
+      above: 100
+  action:
+    - service: notify.notify
+      data:
+        title: HomeEaze urgent PM2.5 alert
+        message: Kitchen PM2.5 is above 100 μg/m³. Turn on extraction and isolate other rooms if possible.
+    - choose:
+        - conditions:
+            - condition: template
+              value_template: >-
+                {{ states('cover.transfer_vent_bedroom') not in ['unknown', 'unavailable'] and
+                   states('cover.transfer_vent_living_room') not in ['unknown', 'unavailable'] }}
+          sequence:
+            - service: cover.close_cover
+              target:
+                entity_id:
+                  - cover.transfer_vent_bedroom
+                  - cover.transfer_vent_living_room
+  mode: single
+
+- id: homeeaze_kitchen_pm25_cleared
+  alias: HomeEaze Kitchen PM2.5 Recovery Message
+  description: Notify when kitchen PM2.5 falls below 15 μg/m³.
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.homeeaze_kitchen_pm25
+      below: 15
+  action:
+    - service: notify.notify
+      data:
+        title: HomeEaze kitchen update
+        message: Kitchen air cleared. PM2.5 is back below 15 μg/m³.
+  mode: single
